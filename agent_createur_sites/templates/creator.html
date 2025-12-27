@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent Créateur de Sites - Interface</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            color: #667eea;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #666;
+            font-size: 16px;
+        }
+        
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        .color-picker-group {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .color-picker {
+            flex: 1;
+        }
+        
+        .color-picker input[type="color"] {
+            height: 50px;
+            cursor: pointer;
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+        
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .result {
+            display: none;
+            background: #e8f5e9;
+            border: 2px solid #4caf50;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .result h3 {
+            color: #2e7d32;
+            margin-bottom: 15px;
+        }
+        
+        .result-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .btn-success {
+            background: #4caf50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-info {
+            background: #2196f3;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .error {
+            display: none;
+            background: #ffebee;
+            border: 2px solid #f44336;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            color: #c62828;
+        }
+        
+        .info-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 25px;
+        }
+        
+        .info-box p {
+            color: #1565c0;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎨 Agent Créateur de Sites</h1>
+            <p>Génère un site web professionnel en quelques clics</p>
+        </div>
+        
+        <div class="card">
+            <div class="info-box">
+                <p><strong>🚀 Rapide:</strong> Site créé en moins de 10 secondes</p>
+                <p><strong>📱 Responsive:</strong> Compatible mobile, tablette, desktop</p>
+                <p><strong>🎯 SEO Optimisé:</strong> Balises meta, schema.org intégrés</p>
+                <p><strong>💯 Prêt à l'emploi:</strong> Formulaire de contact fonctionnel</p>
+            </div>
+            
+            <form id="siteForm">
+                <h2 style="margin-bottom: 25px; color: #333;">Informations du Site</h2>
+                
+                <div class="form-group">
+                    <label>Type de Commerce *</label>
+                    <select name="type" required>
+                        <option value="">Sélectionner...</option>
+                        <option value="pizzeria">Pizzeria</option>
+                        <option value="restaurant">Restaurant</option>
+                        <option value="coiffeur">Coiffeur</option>
+                        <option value="garage automobile">Garage Automobile</option>
+                        <option value="boulangerie">Boulangerie</option>
+                        <option value="pressing">Pressing</option>
+                        <option value="institut de beauté">Institut de Beauté</option>
+                    </select>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Nom du Commerce *</label>
+                        <input type="text" name="nom" placeholder="Ex: Pizza Bella" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Ville *</label>
+                        <input type="text" name="ville" placeholder="Ex: Courtry" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Téléphone *</label>
+                        <input type="tel" name="telephone" placeholder="+33 1 23 45 67 89" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Email *</label>
+                        <input type="email" name="email" placeholder="contact@exemple.fr" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Adresse Complète *</label>
+                    <input type="text" name="adresse" placeholder="123 Rue Principale, 77181 Courtry" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Description *</label>
+                    <textarea name="description" rows="3" placeholder="Courte description de votre établissement..." required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Couleurs du Site</label>
+                    <div class="color-picker-group">
+                        <div class="color-picker">
+                            <label style="font-weight: normal; font-size: 12px;">Couleur Principale</label>
+                            <input type="color" name="couleur1" value="#FF6B6B">
+                        </div>
+                        <div class="color-picker">
+                            <label style="font-weight: normal; font-size: 12px;">Couleur Secondaire</label>
+                            <input type="color" name="couleur2" value="#4ECDC4">
+                        </div>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">
+                    🚀 Créer le Site
+                </button>
+            </form>
+            
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Création du site en cours...</p>
+                <p style="color: #666; font-size: 14px;">Cela prend quelques secondes</p>
+            </div>
+            
+            <div class="result" id="result">
+                <h3>✅ Site créé avec succès !</h3>
+                <p id="resultMessage"></p>
+                <div class="result-actions">
+                    <a id="previewBtn" class="btn-success" href="#" target="_blank">👀 Prévisualiser</a>
+                    <a id="downloadBtn" class="btn-info" href="#">💾 Télécharger (ZIP)</a>
+                </div>
+            </div>
+            
+            <div class="error" id="error">
+                <strong>❌ Erreur</strong>
+                <p id="errorMessage"></p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        document.getElementById('siteForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const data = {
+                type: formData.get('type'),
+                nom: formData.get('nom'),
+                ville: formData.get('ville'),
+                telephone: formData.get('telephone'),
+                email: formData.get('email'),
+                adresse: formData.get('adresse'),
+                description: formData.get('description'),
+                couleurs: [formData.get('couleur1'), formData.get('couleur2')],
+                sections: ['accueil', 'menu', 'galerie', 'contact']
+            };
+            
+            // Affiche le loading
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('result').style.display = 'none';
+            document.getElementById('error').style.display = 'none';
+            
+            try {
+                const response = await fetch('/api/create_site', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+                
+                const result = await response.json();
+                
+                document.getElementById('loading').style.display = 'none';
+                
+                if (result.success) {
+                    // Affiche le résultat
+                    document.getElementById('result').style.display = 'block';
+                    document.getElementById('resultMessage').textContent = 
+                        `${result.files_created} fichiers créés dans ${result.site_path}`;
+                    
+                    const siteName = result.site_path.split('/').pop();
+                    document.getElementById('previewBtn').href = `/preview/${siteName}`;
+                    document.getElementById('downloadBtn').href = `/download/${siteName}`;
+                    
+                    // Reset le formulaire
+                    this.reset();
+                } else {
+                    // Affiche l'erreur
+                    document.getElementById('error').style.display = 'block';
+                    document.getElementById('errorMessage').textContent = result.message;
+                }
+                
+            } catch (error) {
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('error').style.display = 'block';
+                document.getElementById('errorMessage').textContent = error.message;
+            }
+        });
+    </script>
+</body>
+</html>

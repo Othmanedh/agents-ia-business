@@ -1,0 +1,15 @@
+ID,Nom Commerce,Type,Adresse,Ville,Code Postal,Téléphone,Site Web,Email,Confiance Email,Statut,Notes,Date Création,Date MAJ
+1,Restaurant de Courtry,restaurant,"123 Rue Principale, 77181 Courtry",Courtry,77181,+33 1 23 45 67 89,,contact@restaurantdecourtry.fr,low,nouveau,Email généré (conf: low),2025-12-23 13:28:01,2025-12-23 13:28:01
+2,Pizzeria de Courtry,pizzeria,"123 Rue Principale, 77181 Courtry",Courtry,77181,+33 1 23 45 67 89,,contact@pizzeriadecourtry.fr,low,nouveau,Email généré (conf: low),2025-12-23 13:28:02,2025-12-23 13:28:02
+3,Coiffeur de Courtry,coiffeur,"123 Rue Principale, 77181 Courtry",Courtry,77181,+33 1 23 45 67 89,,contact@coiffeurdecourtry.fr,low,nouveau,Email généré (conf: low),2025-12-23 13:28:02,2025-12-23 13:28:02
+4,Garage Automobile de Courtry,garage automobile,"123 Rue Principale, 77181 Courtry",Courtry,77181,+33 1 23 45 67 89,,contact@garageautomobiledecourtry.fr,low,nouveau,Email généré (conf: low),2025-12-23 13:28:03,2025-12-23 13:28:03
+5,Boulangerie de Courtry,boulangerie,"123 Rue Principale, 77181 Courtry",Courtry,77181,+33 1 23 45 67 89,,contact@boulangeriedecourtry.fr,low,nouveau,Email généré (conf: low),2025-12-23 13:28:03,2025-12-23 13:28:03
+6,Pressing de Courtry,pressing,"123 Rue Principale, 77181 Courtry",Courtry,77181,+33 1 23 45 67 89,,contact@pressingdecourtry.fr,low,nouveau,Email généré (conf: low),2025-12-23 13:28:04,2025-12-23 13:28:04
+7,Institut De Beauté de Courtry,institut de beauté,"123 Rue Principale, 77181 Courtry",Courtry,77181,+33 1 23 45 67 89,,contact@institutdebeautdecourtry.fr,low,nouveau,Email généré (conf: low),2025-12-23 13:28:04,2025-12-23 13:28:04
+8,Restaurant de Chelles,restaurant,"123 Rue Principale, 77500 Chelles",Chelles,77500,+33 1 23 45 67 89,,contact@restaurantdechelles.fr,low,nouveau,Email généré (conf: low),2025-12-23 13:28:08,2025-12-23 13:28:08
+9,Pizzeria de Chelles,pizzeria,"123 Rue Principale, 77500 Chelles",Chelles,77500,+33 1 23 45 67 89,,contact@pizzeriadechelles.fr,low,nouveau,Email généré (conf: low),2025-12-23 13:28:09,2025-12-23 13:28:09
+10,Coiffeur de Chelles,coiffeur,"123 Rue Principale, 77500 Chelles",Chelles,77500,+33 1 23 45 67 89,,contact@coiffeurdechelles.fr,low,nouveau,Email généré (conf: low),2025-12-23 13:28:09,2025-12-23 13:28:09
+11,Garage Automobile de Chelles,garage automobile,"123 Rue Principale, 77500 Chelles",Chelles,77500,+33 1 23 45 67 89,,contact@garageautomobiledechelles.fr,low,nouveau,Email généré (conf: low),2025-12-23 13:28:10,2025-12-23 13:28:10
+12,Boulangerie de Chelles,boulangerie,"123 Rue Principale, 77500 Chelles",Chelles,77500,+33 1 23 45 67 89,,contact@boulangeriedechelles.fr,low,nouveau,Email généré (conf: low),2025-12-23 13:28:10,2025-12-23 13:28:10
+13,Pressing de Chelles,pressing,"123 Rue Principale, 77500 Chelles",Chelles,77500,+33 1 23 45 67 89,,contact@pressingdechelles.fr,low,nouveau,Email généré (conf: low),2025-12-23 13:28:11,2025-12-23 13:28:11
+14,Institut De Beauté de Chelles,institut de beauté,"123 Rue Principale, 77500 Chelles",Chelles,77500,+33 1 23 45 67 89,,contact@institutdebeautdechelles.fr,low,nouveau,Email généré (conf: low),2025-12-23 13:28:11,2025-12-23 13:28:11

@@ -1,0 +1,36 @@
+# Agent IA de Prospection - Dependencies
+
+# Web Framework
+Flask==3.0.0
+
+# Web Scraping
+beautifulsoup4==4.12.2
+requests==2.31.0
+lxml==4.9.3
+
+# Database
+# sqlite3 est inclus dans Python par défaut
+
+# Email
+# smtplib est inclus dans Python par défaut
+
+# Excel Reports
+openpyxl==3.1.2
+
+# Task Scheduling
+schedule==1.2.0
+
+# API (optionnel - à installer si tu veux utiliser l'IA avancée)
+# anthropic==0.18.1
+
+# Google Places API (optionnel - pour la version production)
+# googlemaps==4.10.0
+
+# Twilio (optionnel - pour les SMS)
+# twilio==8.10.0
+
+# Hunter.io (optionnel - pour vérification emails)
+# pyhunter==1.5
+
+# Outils supplémentaires
+python-dotenv==1.0.0

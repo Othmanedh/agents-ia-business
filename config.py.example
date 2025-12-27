@@ -1,0 +1,60 @@
+"""
+CONFIGURATION - Agent IA Prospection
+Copie ce fichier en config.py et remplis tes informations
+"""
+
+# ========== CONFIGURATION EMAIL (OBLIGATOIRE) ==========
+
+# Gmail (recommandé)
+SMTP_SERVER = "smtp.gmail.com"
+SMTP_PORT = 587
+EMAIL_ADDRESS = "ton_email@gmail.com"  # ← CHANGE MOI
+EMAIL_PASSWORD = "abcd efgh ijkl mnop"  # ← MOT DE PASSE APP (16 caractères)
+
+# Tes informations
+YOUR_NAME = "Ton Nom"  # ← CHANGE MOI
+YOUR_COMPANY = "Ta Société"  # ← CHANGE MOI
+YOUR_PHONE = "+33 X XX XX XX XX"  # ← CHANGE MOI
+YOUR_WEBSITE = "https://ton-site.fr"  # ← CHANGE MOI (optionnel)
+
+# ========== VILLES À PROSPECTER ==========
+
+CITIES = [
+    {"city": "Courtry", "postal_code": "77181"},
+    {"city": "Chelles", "postal_code": "77500"},
+    {"city": "Meaux", "postal_code": "77100"},
+    {"city": "Torcy", "postal_code": "77200"},
+    {"city": "Lagny-sur-Marne", "postal_code": "77400"},
+    # Ajoute tes villes ici
+]
+
+# ========== TYPES DE COMMERCES ==========
+
+BUSINESS_TYPES = [
+    "restaurant",
+    "pizzeria",
+    "coiffeur",
+    "garage automobile",
+    "boulangerie",
+    "pressing",
+    "institut de beauté",
+    "bar",
+    "café",
+    # Ajoute d'autres types
+]
+
+# ========== PARAMÈTRES D'ENVOI ==========
+
+MAX_EMAILS_PER_DAY = 50  # Limite quotidienne (Gmail max 500)
+EMAIL_DELAY = 60  # Délai entre chaque email (secondes)
+
+# ========== APIS OPTIONNELLES ==========
+
+# Google Places API (payant - meilleurs résultats)
+GOOGLE_PLACES_API_KEY = None  # ou "ta_cle_api"
+
+# Anthropic Claude API (V2.0 - qualité maximale)
+ANTHROPIC_API_KEY = None  # ou "sk-ant-api03-..."
+
+# Hunter.io (vérification emails - payant)
+HUNTER_API_KEY = None  # ou "ta_cle_api"

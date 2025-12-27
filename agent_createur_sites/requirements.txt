@@ -1,0 +1,8 @@
+# Agent Créateur de Sites - Dependencies
+
+# Web Framework
+Flask==3.0.0
+
+# Pas besoin d'autres dépendances!
+# L'agent génère du HTML/CSS/JS pur
+# Pas de frameworks lourds (React, Vue, etc.)

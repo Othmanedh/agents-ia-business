@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent IA Prospection - Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            color: #667eea;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #666;
+            font-size: 16px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-card .icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+        
+        .stat-card .value {
+            font-size: 36px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+        
+        .stat-card .label {
+            color: #666;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .action-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #56ab2f 0%, #a8e063 100%);
+            color: white;
+        }
+        
+        .btn-success:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(86, 171, 47, 0.4);
+        }
+        
+        .btn-info {
+            background: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%);
+            color: white;
+        }
+        
+        .btn-info:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(0, 114, 255, 0.4);
+        }
+        
+        .content-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .content-card h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+        
+        .prospects-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .prospect-item {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .prospect-item:last-child {
+            border-bottom: none;
+        }
+        
+        .prospect-info h3 {
+            color: #333;
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+        
+        .prospect-info p {
+            color: #666;
+            font-size: 13px;
+        }
+        
+        .status-badge {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .status-nouveau {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+        
+        .status-contacté {
+            background: #fff3e0;
+            color: #f57c00;
+        }
+        
+        .status-intéressé {
+            background: #e8f5e9;
+            color: #388e3c;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+        
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .modal-content h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+        
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .close-modal {
+            float: right;
+            font-size: 28px;
+            cursor: pointer;
+            color: #999;
+            line-height: 1;
+        }
+        
+        .close-modal:hover {
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🤖 Agent IA de Prospection</h1>
+            <p>Automatise ta prospection et trouve des clients</p>
+        </div>
+        
+        <!-- Stats -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="icon">🎯</div>
+                <div class="value" id="total-prospects">-</div>
+                <div class="label">Prospects Total</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="icon">📧</div>
+                <div class="value" id="high-confidence">-</div>
+                <div class="label">Emails Confirmés</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="icon">✉️</div>
+                <div class="value" id="emails-sent">-</div>
+                <div class="label">Emails Envoyés</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="icon">📈</div>
+                <div class="value" id="reply-rate">-</div>
+                <div class="label">Taux de Réponse</div>
+            </div>
+        </div>
+        
+        <!-- Actions -->
+        <div class="action-buttons">
+            <button class="btn btn-primary" onclick="openProspectModal()">
+                🔍 Prospecter une Ville
+            </button>
+            <button class="btn btn-success" onclick="generateEmails()">
+                ✍️ Générer les Emails
+            </button>
+            <button class="btn btn-info" onclick="sendCampaign()">
+                📨 Envoyer la Campagne
+            </button>
+        </div>
+        
+        <!-- Recent Prospects -->
+        <div class="content-card">
+            <h2>📋 Derniers Prospects</h2>
+            <div id="prospects-list" class="prospects-list">
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <p>Chargement des prospects...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal Prospection -->
+    <div id="prospect-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeProspectModal()">&times;</span>
+            <h2>🔍 Lancer une Prospection</h2>
+            
+            <div class="form-group">
+                <label>Ville</label>
+                <input type="text" id="city-input" placeholder="Ex: Courtry">
+            </div>
+            
+            <div class="form-group">
+                <label>Code Postal</label>
+                <input type="text" id="postal-input" placeholder="Ex: 77181">
+            </div>
+            
+            <div class="form-group">
+                <label>Types de commerces (sélectionner plusieurs)</label>
+                <select id="business-types" multiple size="7">
+                    <option value="restaurant">Restaurant</option>
+                    <option value="pizzeria">Pizzeria</option>
+                    <option value="coiffeur">Coiffeur</option>
+                    <option value="garage automobile">Garage automobile</option>
+                    <option value="boulangerie">Boulangerie</option>
+                    <option value="pressing">Pressing</option>
+                    <option value="institut de beauté">Institut de beauté</option>
+                </select>
+            </div>
+            
+            <button class="btn btn-primary" onclick="launchProspection()" style="width: 100%;">
+                🚀 Lancer la Prospection
+            </button>
+        </div>
+    </div>
+    
+    <script>
+        // Charge les stats au démarrage
+        async function loadStats() {
+            try {
+                const response = await fetch('/api/stats');
+                const data = await response.json();
+                
+                document.getElementById('total-prospects').textContent = data.total_prospects;
+                document.getElementById('high-confidence').textContent = data.high_confidence_emails;
+                document.getElementById('emails-sent').textContent = data.total_emails_sent;
+                document.getElementById('reply-rate').textContent = data.reply_rate;
+            } catch (error) {
+                console.error('Erreur chargement stats:', error);
+            }
+        }
+        
+        // Charge les prospects
+        async function loadProspects() {
+            try {
+                const response = await fetch('/api/prospects?limit=20');
+                const prospects = await response.json();
+                
+                const listDiv = document.getElementById('prospects-list');
+                
+                if (prospects.length === 0) {
+                    listDiv.innerHTML = '<p style="text-align: center; color: #999; padding: 40px;">Aucun prospect pour le moment</p>';
+                    return;
+                }
+                
+                listDiv.innerHTML = prospects.map(p => `
+                    <div class="prospect-item">
+                        <div class="prospect-info">
+                            <h3>🏪 ${p.business_name}</h3>
+                            <p>${p.business_type || 'Non spécifié'} • ${p.city} (${p.postal_code})</p>
+                            <p>📧 ${p.email || 'Email non trouvé'}</p>
+                        </div>
+                        <div>
+                            <span class="status-badge status-${p.status}">${p.status}</span>
+                        </div>
+                    </div>
+                `).join('');
+                
+            } catch (error) {
+                console.error('Erreur chargement prospects:', error);
+            }
+        }
+        
+        // Modal
+        function openProspectModal() {
+            document.getElementById('prospect-modal').classList.add('active');
+        }
+        
+        function closeProspectModal() {
+            document.getElementById('prospect-modal').classList.remove('active');
+        }
+        
+        // Lance la prospection
+        async function launchProspection() {
+            const city = document.getElementById('city-input').value;
+            const postalCode = document.getElementById('postal-input').value;
+            const businessTypes = Array.from(document.getElementById('business-types').selectedOptions).map(o => o.value);
+            
+            if (!city || !postalCode || businessTypes.length === 0) {
+                alert('Merci de remplir tous les champs');
+                return;
+            }
+            
+            try {
+                const response = await fetch('/api/prospect_city', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        city: city,
+                        postal_code: postalCode,
+                        business_types: businessTypes
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    alert(`✅ Prospection terminée!\n${result.results.total_found} commerces trouvés`);
+                    closeProspectModal();
+                    loadStats();
+                    loadProspects();
+                }
+            } catch (error) {
+                alert('Erreur lors de la prospection: ' + error.message);
+            }
+        }
+        
+        // Génère les emails
+        async function generateEmails() {
+            if (!confirm('Générer les emails pour tous les nouveaux prospects ?')) return;
+            
+            try {
+                const response = await fetch('/api/generate_emails', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'}
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    alert(`✅ ${result.count} emails générés avec succès!`);
+                    loadStats();
+                }
+            } catch (error) {
+                alert('Erreur: ' + error.message);
+            }
+        }
+        
+        // Envoie la campagne
+        async function sendCampaign() {
+            const dryRun = confirm('Mode TEST (ne envoie pas vraiment) ?\n\nOK = Mode test\nAnnuler = Envoi réel');
+            
+            if (!dryRun && !confirm('⚠️ ATTENTION: Les emails vont être envoyés pour de vrai!\n\nConfirmer ?')) {
+                return;
+            }
+            
+            try {
+                const response = await fetch('/api/send_campaign', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ dry_run: dryRun })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    const mode = dryRun ? 'TEST' : 'RÉEL';
+                    alert(`✅ Campagne envoyée (Mode ${mode})!\n\n✅ Envoyés: ${result.results.sent}\n❌ Échecs: ${result.results.failed}`);
+                    loadStats();
+                    loadProspects();
+                }
+            } catch (error) {
+                alert('Erreur: ' + error.message);
+            }
+        }
+        
+        // Charge tout au démarrage
+        loadStats();
+        loadProspects();
+        
+        // Refresh toutes les 30s
+        setInterval(() => {
+            loadStats();
+            loadProspects();
+        }, 30000);
+    </script>
+</body>
+</html>

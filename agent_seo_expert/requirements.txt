@@ -1,0 +1,15 @@
+# Agent SEO Expert + Exécuteur - Dependencies
+
+# Web Scraping & HTML Parsing
+beautifulsoup4==4.12.2
+requests==2.31.0
+lxml==4.9.3
+
+# Task Scheduling
+schedule==1.2.0
+
+# Database
+# sqlite3 est inclus dans Python par défaut
+
+# Optional - Pour l'analyse avancée
+# google-api-python-client==2.100.0  # PageSpeed Insights API
